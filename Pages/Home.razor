@@ -4,9 +4,12 @@
 <PageTitle>Ginger Tea</PageTitle>
 
 <section class="hero">
-    <h1>Ginger Tea</h1>
-    <p>Write a sentence about your sound and your hometown here.</p>
+    <h1><img src="images/logo.png" alt="Ginger Tea" width="700" height="700" /></h1>
+    <p class="tagline">90s Acoustic Covers</p>
+    <p class="subtagline">No Breaks. No Tips. No RHCP. All Nostalgia. All Nonsense.</p>
 </section>
+
+<div class="hazard" aria-hidden="true"></div>
 
 <section id="shows">
     <h2>Upcoming Shows</h2>
@@ -30,14 +33,20 @@
                         <strong>@show.Venue</strong>
                         <span>@show.City · @show.Time</span>
                     </div>
-                    @if (!string.IsNullOrWhiteSpace(show.TicketUrl))
-                    {
-                        <a class="button" href="@show.TicketUrl" target="_blank" rel="noopener">Tickets</a>
-                    }
                 </li>
             }
         </ul>
     }
+</section>
+
+<section id="playlist">
+    <h2>Our Playlist</h2>
+    <iframe title="Ginger Tea playlist on Spotify"
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/playlist/10fE4AcSa7sRGtmSfZ9gox?utm_source=generator&si=84d596802e6b4e9b"
+            width="100%" height="352" frameborder="0" allowfullscreen
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"></iframe>
 </section>
 
 <section id="photos">
