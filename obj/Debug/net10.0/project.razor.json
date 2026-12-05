@@ -1,0 +1,42 @@
+{
+  "SerializedFilePath": "/Users/mitchelwachtel/gingerteaband/obj/Debug/net10.0/project.razor.json",
+  "FilePath": "/Users/mitchelwachtel/gingerteaband/GingerTea.csproj",
+  "Configuration": {
+    "ConfigurationName": "Default",
+    "LanguageVersion": "8.0",
+    "Extensions": []
+  },
+  "ProjectWorkspaceState": {
+    "TagHelpers": [],
+    "CSharpLanguageVersion": 1100
+  },
+  "RootNamespace": "GingerTea",
+  "Documents": [
+    {
+      "FilePath": "/Users/mitchelwachtel/gingerteaband/_Imports.razor",
+      "TargetPath": "_Imports.razor",
+      "FileKind": "componentImport"
+    },
+    {
+      "FilePath": "/Users/mitchelwachtel/gingerteaband/Pages/NotFound.razor",
+      "TargetPath": "Pages\\NotFound.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/Users/mitchelwachtel/gingerteaband/Layout/MainLayout.razor",
+      "TargetPath": "Layout\\MainLayout.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/Users/mitchelwachtel/gingerteaband/Pages/Home.razor",
+      "TargetPath": "Pages\\Home.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/Users/mitchelwachtel/gingerteaband/App.razor",
+      "TargetPath": "App.razor",
+      "FileKind": "component"
+    }
+  ],
+  "SerializationFormat": "0.3"
+}

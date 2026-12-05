@@ -1,0 +1,78 @@
+@page "/"
+@inject HttpClient Http
+
+<PageTitle>Ginger Tea</PageTitle>
+
+<section class="hero">
+    <h1>Ginger Tea</h1>
+    <p>Write a sentence about your sound and your hometown here.</p>
+</section>
+
+<section id="shows">
+    <h2>Upcoming Shows</h2>
+
+    @if (shows is null)
+    {
+        <p>Loading shows...</p>
+    }
+    else if (shows.Count == 0)
+    {
+        <p>No shows booked right now. Check back soon!</p>
+    }
+    else
+    {
+        <ul class="shows">
+            @foreach (var show in shows)
+            {
+                <li>
+                    <time datetime="@show.Date.ToString("yyyy-MM-dd")">@show.Date.ToString("ddd, MMM d, yyyy")</time>
+                    <div>
+                        <strong>@show.Venue</strong>
+                        <span>@show.City · @show.Time</span>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(show.TicketUrl))
+                    {
+                        <a class="button" href="@show.TicketUrl" target="_blank" rel="noopener">Tickets</a>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</section>
+
+<section id="photos">
+    <h2>Photos</h2>
+
+    @if (photos is null)
+    {
+        <p>Loading photos...</p>
+    }
+    else
+    {
+        <div class="gallery">
+            @foreach (var photo in photos)
+            {
+                <figure>
+                    <img src="images/@photo.File" alt="@photo.Caption" loading="lazy" />
+                    <figcaption>@photo.Caption</figcaption>
+                </figure>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    private List<Show>? shows;
+    private List<Photo>? photos;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var allShows = await Http.GetFromJsonAsync<List<Show>>("data/shows.json") ?? [];
+        var today = DateOnly.FromDateTime(DateTime.Today);
+
+        // Past shows drop off automatically
+        shows = allShows.Where(s => s.Date >= today).OrderBy(s => s.Date).ToList();
+
+        photos = await Http.GetFromJsonAsync<List<Photo>>("data/photos.json") ?? [];
+    }
+}

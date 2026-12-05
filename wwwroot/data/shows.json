@@ -1,0 +1,5 @@
+[
+  { "date": "2027-01-16", "venue": "Sample Venue One", "city": "Your City", "time": "8:00 PM", "ticketUrl": "https://example.com/tickets" },
+  { "date": "2027-02-06", "venue": "Sample Venue Two", "city": "Another City", "time": "9:00 PM", "ticketUrl": null },
+  { "date": "2027-03-13", "venue": "Sample Venue Three", "city": "Your City", "time": "7:30 PM", "ticketUrl": null }
+]
