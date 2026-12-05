@@ -151,14 +151,41 @@ h2 {
     transition: filter 0.2s;
 }
 
-/* black and white until hovered, only on devices with a mouse */
+/* black and white everywhere; color on hover only on devices with a mouse */
+.gallery img { filter: grayscale(1) contrast(1.2); }
+
 @media (hover: hover) {
-    .gallery img { filter: grayscale(1) contrast(1.2); }
     .gallery figure:hover img { filter: none; }
 }
 .gallery figcaption { padding: 0.4rem 0.75rem; text-transform: uppercase; }
 
 .site-footer { text-align: center; padding: 2rem 1rem; background: #000; }
+.social { display: flex; justify-content: center; gap: 1.25rem; margin-bottom: 1.25rem; }
+
+.social a {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: var(--toxic);
+    transform: skew(-10deg);
+    box-shadow: 4px 4px 0 var(--green);
+}
+
+.social a:hover { background: #fff; }
+
+/* each icon file is used as a stencil, filled with the color below */
+.icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    background: #000;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.facebook { --icon: url("../icons/facebook.svg"); }
+.instagram { --icon: url("../icons/instagram.svg"); }
+.youtube { --icon: url("../icons/youtube.svg"); }
+
 .loading { text-align: center; margin-top: 30vh; color: var(--toxic); }
 
 #blazor-error-ui {
