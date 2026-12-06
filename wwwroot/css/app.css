@@ -158,6 +158,13 @@ h2 {
 .merch a:hover { border-color: var(--toxic); }
 .merch img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; }
 
+.about { max-width: 42rem; border-left: 8px solid var(--green); padding-left: 1.25rem; }
+.quote { margin: 1.75rem 0; padding: 1rem 1.25rem; background: var(--card); border: 1px solid #2c3123; }
+.quote p { margin: 0; font-family: var(--headline); font-size: 1.35rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--toxic); }
+.quote footer { margin-top: 0.5rem; padding: 0; background: none; text-align: right; }
+
+.about .button { overflow-wrap: anywhere; }
+
 .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
