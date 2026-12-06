@@ -56,7 +56,17 @@ h1, h2, .brand, .tagline, .button, .shows time, .site-header nav {
 .site-header nav a:hover { color: var(--toxic); }
 
 main { max-width: 62rem; margin: 0 auto; padding: 0 1rem; }
-section { padding: 2.5rem 0; scroll-margin-top: 1rem; }
+section { padding: 1.5rem 0; scroll-margin-top: 1rem; }
+
+/* caution tape between sections */
+main section:not(.hero):not(#shows) { padding-top: 0; }
+main section:not(.hero):not(#shows)::before {
+    content: "";
+    display: block;
+    height: 5px;
+    margin-bottom: 1.5rem;
+    background: repeating-linear-gradient(-45deg, var(--green) 0 9px, #000 9px 18px);
+}
 
 .hero {
     text-align: center;
@@ -89,8 +99,8 @@ section { padding: 2.5rem 0; scroll-margin-top: 1rem; }
 
 /* caution tape divider */
 .hazard {
-    height: 14px;
-    background: repeating-linear-gradient(-45deg, var(--green) 0 18px, #000 18px 36px);
+    height: 5px;
+    background: repeating-linear-gradient(-45deg, var(--green) 0 9px, #000 9px 18px);
 }
 
 h2 {
@@ -169,6 +179,10 @@ h2 {
     align-items: start;
 }
 
+.suggest { max-width: 42rem; border-left: 8px solid var(--green); padding-left: 1.25rem; }
+.suggest .rule { font-family: var(--headline); font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--toxic); }
+.suggest a { overflow-wrap: anywhere; }
+
 .about { border-left: 8px solid var(--green); padding-left: 1.25rem; }
 
 /* vertical 9:16 video */
@@ -218,7 +232,7 @@ h2 {
 }
 .gallery figcaption { padding: 0.4rem 0.75rem; text-transform: uppercase; }
 
-.site-footer { text-align: center; padding: 2rem 1rem; background: #000; }
+.site-footer { text-align: center; padding: 2rem 1rem; background: #000; border-top: 4px solid var(--green); }
 .social { display: flex; justify-content: center; gap: 1.25rem; margin-bottom: 1.25rem; }
 
 .social a {
