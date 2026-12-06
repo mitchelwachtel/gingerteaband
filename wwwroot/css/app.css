@@ -48,6 +48,8 @@ h1, h2, .brand, .tagline, .button, .shows time, .site-header nav {
 }
 
 .brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.5rem; text-decoration: none; }
+.brand .badge { flex-shrink: 0; }
+.brand .wordmark { width: min(15rem, 55vw); height: auto; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 .site-header nav a { color: var(--text); text-decoration: none; }
 .site-header nav a:hover { color: var(--toxic); }
@@ -133,6 +135,28 @@ h2 {
 
 .button:hover { background: #fff; }
 .button.big { font-size: 1.4rem; margin-top: 0.5rem; }
+
+#merch { text-align: center; }
+#merch h2 { margin-inline: auto; }
+
+.merch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 20rem));
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+/* light backdrop so the black clothing stands out */
+.merch a {
+    display: block;
+    padding: 1rem;
+    background: #c9cacc;
+    border: 3px solid #2c3123;
+}
+
+.merch a:hover { border-color: var(--toxic); }
+.merch img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; }
 
 .gallery {
     display: grid;

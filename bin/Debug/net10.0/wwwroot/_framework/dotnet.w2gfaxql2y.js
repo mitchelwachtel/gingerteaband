@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "GingerTea",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-11Vj9iZMxflUGWlJm1xSseDLOYnx9wGm4SYgaITMCis=",
+    "hash": "sha256-Grlg+T/mAf/lV5ZbXkINESK+kZ0S3pRxbWpXmMNM9y0=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.6ilbvndvcf.js"
@@ -1242,16 +1242,16 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "GingerTea.wasm",
-        "name": "GingerTea.99z0zq88pu.wasm",
-        "hash": "sha256-gyKexoYFncbw0fgYf+O9xyRrZflCIgZUEqD2jZbePXc=",
+        "name": "GingerTea.5mh5n832nl.wasm",
+        "hash": "sha256-k9AEJznLvzGUghoRQay9m37n3I+cXWKhggAssfcxiOg=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "GingerTea.pdb",
-        "name": "GingerTea.1t3nnfpxw6.pdb",
-        "hash": "sha256-BVYE1FH/a0Rrvsf8krDQfl9qL9Mg7jxpFuKGZOU6Yw8=",
+        "name": "GingerTea.6yncp5rb0k.pdb",
+        "hash": "sha256-PmGCX6mfGFIEV9YwdO65fYo+DiI7IaTWOfjPHezP0ag=",
         "cache": "force-cache"
       }
     ],
