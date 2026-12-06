@@ -136,13 +136,10 @@ h2 {
 .button:hover { background: #fff; }
 .button.big { font-size: 1.4rem; margin-top: 0.5rem; }
 
-#merch { text-align: center; }
-#merch h2 { margin-inline: auto; }
 
 .merch {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 20rem));
-    justify-content: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
     margin: 1.5rem 0;
 }
@@ -155,10 +152,36 @@ h2 {
     border: 3px solid #2c3123;
 }
 
+@media (max-width: 600px) {
+    .merch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .merch a:last-child { grid-column: 1 / -1; }
+    .merch a:last-child img { aspect-ratio: 2 / 1; }
+}
+
 .merch a:hover { border-color: var(--toxic); }
 .merch img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; }
 
-.about { max-width: 42rem; border-left: 8px solid var(--green); padding-left: 1.25rem; }
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+    gap: 2rem;
+    align-items: start;
+}
+
+.about { border-left: 8px solid var(--green); padding-left: 1.25rem; }
+
+/* vertical 9:16 video */
+.short {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border: 3px solid #2c3123;
+    background: #000;
+}
+
+@media (max-width: 760px) {
+    .about-layout { grid-template-columns: minmax(0, 1fr); }
+    .short { max-width: 18rem; justify-self: center; }
+}
 .quote { margin: 1.75rem 0; padding: 1rem 1.25rem; background: var(--card); border: 1px solid #2c3123; }
 .quote p { margin: 0; font-family: var(--headline); font-size: 1.35rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--toxic); }
 .quote footer { margin-top: 0.5rem; padding: 0; background: none; text-align: right; }
