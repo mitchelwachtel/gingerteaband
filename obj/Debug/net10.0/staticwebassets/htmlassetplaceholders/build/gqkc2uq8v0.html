@@ -4,18 +4,49 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ginger Tea</title>
+    <title>Ginger Tea | 90s Cover Band | Perry, GA</title>
+    <meta name="description" content="Ginger Tea is a 90s cover band from Perry, GA. Alt-rock, nu-metal, pop and hip hop favorites plus cult classics, 3+ hours of music with our own sound. Book us for your venue." />
+    <link rel="canonical" href="https://gingerteaband.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ginger Tea" />
+    <meta property="og:title" content="Ginger Tea | 90s Cover Band | Perry, GA" />
+    <meta property="og:description" content="90s alt-rock, nu-metal, pop and hip hop favorites plus cult classics. Based in Perry, GA and playing across Georgia." />
+    <meta property="og:url" content="https://gingerteaband.com/" />
+    <meta property="og:image" content="https://gingerteaband.com/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ginger Tea band logo, a teacup in neon green" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MusicGroup",
+      "name": "Ginger Tea",
+      "url": "https://gingerteaband.com/",
+      "description": "Ginger Tea is a 90s cover band from Perry, GA playing alt-rock, nu-metal, pop and hip hop favorites plus cult classics.",
+      "genre": ["Cover band", "90s alternative rock", "Nu metal", "Pop"],
+      "image": "https://gingerteaband.com/images/og-image.jpg",
+      "email": "booking@gingerteaband.com",
+      "foundingLocation": { "@type": "Place", "name": "Perry, GA" },
+      "areaServed": { "@type": "AdministrativeArea", "name": "Georgia, USA" },
+      "sameAs": [
+        "https://www.facebook.com/GingerTeaBand",
+        "https://www.instagram.com/gingerteaband/",
+        "https://www.youtube.com/@GingerTeaBand"
+      ]
+    }
+    </script>
     <meta name="theme-color" content="#060501" />
     <link rel="icon" type="image/png" href="images/favicon.png" />
     <base href="/" />
-    <link href="_framework/dotnet.ql4yd8hdcd.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-Mhf8v+fFvwfP6zpOeVXMZjBd9DZh/MjLDTUxbV0X5ps=" />
+    <link href="_framework/dotnet.ax95y3758l.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gkBY4l0vL/fwrAy3OvP8j2PmkLvKGTf2/pmWm0F6QYk=" />
     <link rel="stylesheet" href="css/app.css" />
     <script type="importmap">{
   "imports": {
     "./_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.lib.module.js": "./_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.oy2l9c5qnn.lib.module.js",
     "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ax95y3758l.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.6ilbvndvcf.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.ql4yd8hdcd.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.v2rwe8u38b.js"
   },
   "scopes": {},
@@ -24,10 +55,10 @@
     "./_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.oy2l9c5qnn.lib.module.js": "sha256-QCsmbdLQDwUKNU6lTobuP2KkrdB8ZKoU37nxJjJU1L0=",
     "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
     "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
-    "./_framework/dotnet.js": "sha256-Mhf8v+fFvwfP6zpOeVXMZjBd9DZh/MjLDTUxbV0X5ps=",
+    "./_framework/dotnet.ax95y3758l.js": "sha256-gkBY4l0vL/fwrAy3OvP8j2PmkLvKGTf2/pmWm0F6QYk=",
+    "./_framework/dotnet.js": "sha256-gkBY4l0vL/fwrAy3OvP8j2PmkLvKGTf2/pmWm0F6QYk=",
     "./_framework/dotnet.native.6ilbvndvcf.js": "sha256-YvNi2Q+yHnXi8iT7ROza0OEWWv2tCpuTI2Ggaeura3U=",
     "./_framework/dotnet.native.js": "sha256-YvNi2Q+yHnXi8iT7ROza0OEWWv2tCpuTI2Ggaeura3U=",
-    "./_framework/dotnet.ql4yd8hdcd.js": "sha256-Mhf8v+fFvwfP6zpOeVXMZjBd9DZh/MjLDTUxbV0X5ps=",
     "./_framework/dotnet.runtime.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
     "./_framework/dotnet.runtime.v2rwe8u38b.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U="
   }
@@ -36,7 +67,12 @@
 
 <body>
     <div id="app">
-        <p class="loading">Plugging in the amps...</p>
+        <!-- Shown until the app loads. Crawlers that don't run scripts read this. -->
+        <div class="boot">
+            <h1>Ginger Tea</h1>
+            <p>A 90s cover band from Perry, GA. Alt-rock, nu-metal, pop and hip hop favorites plus cult classics. Booking: booking@gingerteaband.com</p>
+            <p class="loading">Plugging in the amps...</p>
+        </div>
     </div>
 
     <div id="blazor-error-ui">

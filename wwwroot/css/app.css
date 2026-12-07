@@ -274,7 +274,9 @@ h2 {
 .youtube { --icon: url("../icons/youtube.svg"); }
 .envelope { --icon: url("../icons/envelope.svg"); }
 
-.loading { text-align: center; margin-top: 30vh; color: var(--toxic); }
+.boot { text-align: center; padding: 20vh 1rem 0; }
+.boot h1 { font-size: clamp(2.5rem, 10vw, 4rem); margin: 0 0 0.5rem; color: var(--toxic); }
+.loading { text-align: center; margin-top: 1.5rem; color: var(--toxic); }
 
 #blazor-error-ui {
     display: none;

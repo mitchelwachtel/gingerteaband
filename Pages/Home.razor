@@ -1,7 +1,12 @@
 @page "/"
 @inject HttpClient Http
 
-<PageTitle>Ginger Tea</PageTitle>
+<PageTitle>Ginger Tea | 90s Cover Band | Perry, GA</PageTitle>
+
+@if (showsJsonLd is not null)
+{
+    <HeadContent>@((MarkupString)showsJsonLd)</HeadContent>
+}
 
 <section class="hero">
     <h1><img src="images/logo.png" alt="Ginger Tea" width="700" height="700" /></h1>
@@ -46,7 +51,7 @@
         <p>Based in Perry, GA. Our setlist includes 90s classics from Third Eye Blind, Counting Crows, Barenaked Ladies, Incubus, Weezer, Creed, Fuel, Limp Bizkit, Oasis, and many others.</p>
         <p>Always mixing in pop, R&amp;B, hip hop, and rap to keep things interesting (Usher, Spice Girls, NSYNC, LFO, Eminem, ETC).</p>
         <p>We&rsquo;ve had some incredible times playing throughout Georgia.</p>
-        <p>In 2026 we&rsquo;ve made memories at Georgia Beer Co. (Valdosta), The Hummingbird (Macon), The Den (Forsyth), Wild Leap (LaGrange), Kudzu Seafood (Macon), and Ohoopee River Brewing (Vidalia).</p>
+        <p>In 2026 we&rsquo;ve made memories at Georgia Beer Co. (Valdosta), The Hummingbird (Macon), The Den (Forsyth), Wild Leap (LaGrange), and Ohoopee River Brewing (Vidalia).</p>
         <p>It has felt like an honor every time a venue calls us to come right back!</p>
         <p>Bringing the energy/fun/nostalgia (and some unique melodies/mashups) whenever we play with 3+ hours of music and our own audio equipment.</p>
         <p>We love to engage with the crowd and keep people buying drinks and singing along.</p>
@@ -133,6 +138,7 @@
 @code {
     private List<Show>? shows;
     private List<Photo>? photos;
+    private string? showsJsonLd;
 
     protected override async Task OnInitializedAsync()
     {
@@ -141,6 +147,7 @@
 
         // Past shows drop off automatically
         shows = allShows.Where(s => s.Date >= today).OrderBy(s => s.Date).ToList();
+        showsJsonLd = ShowSchema.ToJsonLd(shows);
 
         photos = await Http.GetFromJsonAsync<List<Photo>>("data/photos.json") ?? [];
     }
