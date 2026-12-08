@@ -74,6 +74,7 @@ main section:not(.hero):not(#shows)::before {
 }
 
 .hero h1 { margin: 0; }
+.hero .subtagline { margin-bottom: 0; }
 
 .hero img {
     width: min(26rem, 80%);
