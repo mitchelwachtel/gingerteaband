@@ -29,7 +29,7 @@ body {
 a { color: var(--toxic); }
 a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-h1, h2, .brand, .tagline, .button, .shows time, .site-header nav {
+h1, h2, h3, .brand, .tagline, .button, .shows time, .site-header nav {
     font-family: var(--headline);
     font-weight: 400;
     text-transform: uppercase;
@@ -150,7 +150,7 @@ h2 {
 
 .merch {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
     margin: 1.5rem 0;
 }
@@ -163,14 +163,25 @@ h2 {
     border: 3px solid #2c3123;
 }
 
-@media (max-width: 600px) {
-    .merch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .merch a:last-child { grid-column: 1 / -1; }
-    .merch a:last-child img { aspect-ratio: 2 / 1; }
+/* phones and tablets: 2 x 2; computers: one row of 4 */
+@media (min-width: 1000px) {
+    .merch { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .merch a:hover { border-color: var(--toxic); }
+.merch a { text-decoration: none; }
 .merch img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; }
+/* the tank photo is a tall model shot: fill the card and keep the shirt in view */
+.merch img.model { object-fit: cover; object-position: 50% 62%; }
+.merch .caption {
+    display: block;
+    margin-top: 0.6rem;
+    text-align: center;
+    color: #000;
+    font-family: var(--headline);
+    font-size: 1.25rem;
+    letter-spacing: 0.06em;
+}
 
 .about-layout {
     display: grid;
@@ -182,6 +193,15 @@ h2 {
 .suggest { max-width: 42rem; border-left: 8px solid var(--green); padding-left: 1.25rem; }
 .suggest .rule { font-family: var(--headline); font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--toxic); }
 .suggest a { overflow-wrap: anywhere; }
+
+.intro { font-size: 0.95rem; opacity: 0.8; margin: 0 0 0.75rem; }
+
+h3 { font-size: 1.6rem; margin: 2rem 0 0.75rem; color: var(--toxic); }
+
+.faq details { border-left: 8px solid var(--green); background: var(--card); margin-bottom: 0.5rem; padding: 0.6rem 1.25rem; }
+.faq summary { cursor: pointer; font-family: var(--headline); font-size: 1.2rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.faq summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.faq p { margin: 0.5rem 0 0; }
 
 .about { border-left: 8px solid var(--green); padding-left: 1.25rem; }
 

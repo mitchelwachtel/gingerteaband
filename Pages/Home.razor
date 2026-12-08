@@ -3,13 +3,9 @@
 
 <PageTitle>Ginger Tea | 90s Cover Band | Perry, GA</PageTitle>
 
-@if (showsJsonLd is not null)
-{
-    <HeadContent>@((MarkupString)showsJsonLd)</HeadContent>
-}
 
 <section class="hero">
-    <h1><img src="images/logo.png" alt="Ginger Tea" width="700" height="700" /></h1>
+    <h1><img src="images/logo.png" alt="Ginger Tea, a 90s cover band from Perry, GA" width="700" height="700" /></h1>
     <p class="tagline">90s Acoustic Covers</p>
     <p class="subtagline">No Breaks. No Tips. No RHCP. All Nostalgia. All Nonsense.</p>
 </section>
@@ -72,6 +68,30 @@
             referrerpolicy="strict-origin-when-cross-origin"
             loading="lazy"></iframe>
     </div>
+
+    <h3>Booking FAQ</h3>
+    <div class="faq">
+        <details>
+            <summary>What kind of music do you play?</summary>
+            <p>90s rock favorites, from Third Eye Blind, Counting Crows, Weezer and Incubus to Limp Bizkit, Oasis and Matchbox 20. We mix in pop, R&amp;B, hip hop and rap, plus plenty of cult classics. No country. And never, ever Red Hot Chili Peppers.</p>
+        </details>
+        <details>
+            <summary>How long do you play?</summary>
+            <p>We have 3+ hours of music, and we&rsquo;ll play as long as you want. NO BREAKS. Stopping is awkward, and it&rsquo;s way too much fun to quit.</p>
+        </details>
+        <details>
+            <summary>Do you bring your own sound equipment?</summary>
+            <p>Yes, we bring our own audio equipment. Already have a setup? We&rsquo;ve played plenty of venues with their own gear, and we&rsquo;re happy to plug into yours.</p>
+        </details>
+        <details>
+            <summary>Where do you play?</summary>
+            <p>We're based in Perry, GA and play venues across Georgia, including Macon, Forsyth, LaGrange, Valdosta and Vidalia.</p>
+        </details>
+        <details>
+            <summary>How do I book you?</summary>
+            <p>Email booking@gingerteaband.com with your venue, date and details, and we'll get back to you.</p>
+        </details>
+    </div>
 </section>
 
 <section id="merch">
@@ -81,12 +101,19 @@
     <div class="merch">
         <a href="https://ginger-tea-band-shop.fourthwall.com" target="_blank" rel="noopener">
             <img src="images/merch-tee.webp" alt="Black tee with the Ginger Tea logo" loading="lazy" />
+            <span class="caption">TEE</span>
         </a>
         <a href="https://ginger-tea-band-shop.fourthwall.com" target="_blank" rel="noopener">
             <img src="images/merch-hoodie.webp" alt="Black hoodie with Ginger Tea lettering" loading="lazy" />
+            <span class="caption">HOODIE</span>
         </a>
         <a href="https://ginger-tea-band-shop.fourthwall.com" target="_blank" rel="noopener">
             <img src="images/merch-hat.webp" alt="Black cap with the Ginger Tea logo" loading="lazy" />
+            <span class="caption">HAT</span>
+        </a>
+        <a href="https://ginger-tea-band-shop.fourthwall.com" target="_blank" rel="noopener">
+            <img class="model" src="images/merch-tank.webp" alt="Tank top with the Ginger Tea logo on a black and white brushstroke pattern" loading="lazy" />
+            <span class="caption">TANK</span>
         </a>
     </div>
     <a class="button big" href="https://ginger-tea-band-shop.fourthwall.com" target="_blank" rel="noopener">Shop Merch</a>
@@ -105,7 +132,7 @@
 <section id="suggest">
     <h2>Suggest</h2>
     <div class="suggest">
-        <p>Got a song we need to add to the setlist? A merch idea you can't live without? Tell us! We're always looking for 90s cult classics, guilty pleasures and deep cuts. And if you are willing to rep us with a merch, we just need to know what you want!</p>
+        <p>Got a song we need to add to the setlist? A merch idea you can't live without? Tell us! We're always looking for 90s cult classics, guilty pleasures and deep cuts. And if you are willing to rep us with merch, we just need to know what you want!</p>
         <p>Send your song and merch suggestions to suggestions@gingerteaband.com</p>
         <p class="rule">One rule: NO Red Hot Chili Peppers. Please don't even try. We know who you are punks.</p>
         <div class="contact-row">
@@ -138,7 +165,6 @@
 @code {
     private List<Show>? shows;
     private List<Photo>? photos;
-    private string? showsJsonLd;
 
     protected override async Task OnInitializedAsync()
     {
@@ -147,7 +173,6 @@
 
         // Past shows drop off automatically
         shows = allShows.Where(s => s.Date >= today).OrderBy(s => s.Date).ToList();
-        showsJsonLd = ShowSchema.ToJsonLd(shows);
 
         photos = await Http.GetFromJsonAsync<List<Photo>>("data/photos.json") ?? [];
     }

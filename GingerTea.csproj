@@ -7,6 +7,15 @@
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
   </PropertyGroup>
 
+  <!-- The Prerender folder is a separate build-time helper, not part of the site -->
+  <ItemGroup>
+    <Compile Remove="Prerender\**" />
+    <RazorComponent Remove="Prerender\**" />
+    <Content Remove="Prerender\**" />
+    <None Remove="Prerender\**" />
+    <EmbeddedResource Remove="Prerender\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.*" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.*" PrivateAssets="all" />
