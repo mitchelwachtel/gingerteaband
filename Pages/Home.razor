@@ -44,18 +44,23 @@
     <h2>Book Us</h2>
     <div class="about-layout">
     <div class="about">
-        <p>Based in Perry, GA. Our setlist includes 90s classics from Third Eye Blind, Counting Crows, Barenaked Ladies, Incubus, Weezer, Creed, Fuel, Limp Bizkit, Oasis, and many others.</p>
-        <p>Always mixing in pop, R&amp;B, hip hop, and rap to keep things interesting (Usher, Spice Girls, NSYNC, LFO, Eminem, ETC).</p>
-        <p>We&rsquo;ve had some incredible times playing throughout Georgia.</p>
-        <p>In 2026 we&rsquo;ve made memories at Georgia Beer Co. (Valdosta), The Hummingbird (Macon), The Den (Forsyth), Wild Leap (LaGrange), and Ohoopee River Brewing (Vidalia).</p>
-        <p>It has felt like an honor every time a venue calls us to come right back!</p>
-        <p>Bringing the energy/fun/nostalgia (and some unique melodies/mashups) whenever we play with 3+ hours of music and our own audio equipment.</p>
-        <p>We love to engage with the crowd and keep people buying drinks and singing along.</p>
-        <p>booking@gingerteaband.com</p>
-        <blockquote class="quote">
-            <p>&ldquo;DUDE. So GREAT. So ENTERTAINING ... I can't wait to have yall back. BEST vibes everrrrrrrrr 🔥🔥🔥&rdquo;</p>
-            <footer>&mdash; Alli @@ The Den</footer>
-        </blockquote>
+        @if (about is not null)
+        {
+            @foreach (var paragraph in about)
+            {
+                <p>@paragraph</p>
+            }
+        }
+        @if (reviews is not null)
+        {
+            @foreach (var review in reviews)
+            {
+                <blockquote class="quote">
+                    <p>&ldquo;@review.Quote&rdquo;</p>
+                    <footer>&mdash; @review.Author</footer>
+                </blockquote>
+            }
+        }
         <div class="contact-row">
             <a class="button big" href="mailto:booking@@gingerteaband.com">Email Us</a>
         </div>
@@ -69,35 +74,28 @@
             loading="lazy"></iframe>
     </div>
 
-    <h3>Booking FAQ</h3>
-    <div class="faq">
-        <details>
-            <summary>What kind of music do you play?</summary>
-            <p>90s rock favorites, from Third Eye Blind, Counting Crows, Weezer and Incubus to Limp Bizkit, Oasis and Matchbox 20. We mix in pop, R&amp;B, hip hop and rap, plus plenty of cult classics. No country. And never, ever Red Hot Chili Peppers.</p>
-        </details>
-        <details>
-            <summary>How long do you play?</summary>
-            <p>We have 3+ hours of music, and we&rsquo;ll play as long as you want. NO BREAKS. Stopping is awkward, and it&rsquo;s way too much fun to quit.</p>
-        </details>
-        <details>
-            <summary>Do you bring your own sound equipment?</summary>
-            <p>Yes, we bring our own audio equipment. Already have a setup? We&rsquo;ve played plenty of venues with their own gear, and we&rsquo;re happy to plug into yours.</p>
-        </details>
-        <details>
-            <summary>Where do you play?</summary>
-            <p>We're based in Perry, GA and play venues across Georgia, including Macon, Forsyth, LaGrange, Valdosta and Vidalia.</p>
-        </details>
-        <details>
-            <summary>How do I book you?</summary>
-            <p>Email booking@gingerteaband.com with your venue, date and details, and we'll get back to you.</p>
-        </details>
-    </div>
+    @if (faqs is not null)
+    {
+        <h3>Booking FAQ</h3>
+        <div class="faq">
+            @foreach (var faq in faqs)
+            {
+                <details>
+                    <summary>@faq.Question</summary>
+                    <p>@faq.Answer</p>
+                </details>
+            }
+        </div>
+    }
 </section>
 
 <section id="merch">
     <h2>Merch</h2>
-    <p class="subtagline">Wear the Nonsense.</p>
-    <p>Teas, hoodies, hats, stickers... AND SO MUCH MORE! As cheap as we could make it!</p>
+    @if (merch is not null)
+    {
+        <p class="subtagline">@merch.Main</p>
+        <p>@merch.Second</p>
+    }
     <div class="merch">
         <a href="https://ginger-tea-band-shop.fourthwall.com" target="_blank" rel="noopener">
             <img src="images/merch-tee.webp" alt="Black tee with the Ginger Tea logo" loading="lazy" />
@@ -132,9 +130,12 @@
 <section id="suggest">
     <h2>Suggest</h2>
     <div class="suggest">
-        <p>Got a song we need to add to the setlist? A merch idea you can't live without? Tell us! We're always looking for 90s cult classics, guilty pleasures and deep cuts. And if you are willing to rep us with merch, we just need to know what you want!</p>
-        <p>Send your song and merch suggestions to suggestions@gingerteaband.com</p>
-        <p class="rule">One rule: NO Red Hot Chili Peppers. Please don't even try. We know who you are punks.</p>
+        @if (suggest is not null)
+        {
+            <p>@suggest.Main</p>
+            <p>@suggest.Contact</p>
+            <p class="rule">@suggest.Second</p>
+        }
         <div class="contact-row">
             <a class="button big" href="mailto:suggestions@@gingerteaband.com?subject=Song%20or%20merch%20suggestion">Send a Suggestion</a>
         </div>
@@ -165,15 +166,46 @@
 @code {
     private List<Show>? shows;
     private List<Photo>? photos;
+    private List<string>? about;
+    private List<Review>? reviews;
+    private List<Faq>? faqs;
+    private MerchBlurb? merch;
+    private SuggestBlurb? suggest;
 
     protected override async Task OnInitializedAsync()
     {
-        var allShows = await Http.GetFromJsonAsync<List<Show>>("data/shows.json") ?? [];
+        var showsTask = LoadAsync<List<Show>>("data/shows.json");
+        var photosTask = LoadAsync<List<Photo>>("data/photos.json");
+        var aboutTask = LoadAsync<List<string>>("data/about.json");
+        var reviewsTask = LoadAsync<List<Review>>("data/reviews.json");
+        var faqsTask = LoadAsync<List<Faq>>("data/faqs.json");
+        var merchTask = LoadAsync<MerchBlurb>("data/merch.json");
+        var suggestTask = LoadAsync<SuggestBlurb>("data/suggest.json");
+        await Task.WhenAll(showsTask, photosTask, aboutTask, reviewsTask, faqsTask, merchTask, suggestTask);
+
         var today = DateOnly.FromDateTime(DateTime.Today);
 
         // Past shows drop off automatically
-        shows = allShows.Where(s => s.Date >= today).OrderBy(s => s.Date).ToList();
+        shows = (showsTask.Result ?? []).Where(s => s.Date >= today).OrderBy(s => s.Date).ToList();
+        photos = photosTask.Result ?? [];
+        about = aboutTask.Result;
+        reviews = reviewsTask.Result;
+        faqs = faqsTask.Result;
+        merch = merchTask.Result;
+        suggest = suggestTask.Result;
+    }
 
-        photos = await Http.GetFromJsonAsync<List<Photo>>("data/photos.json") ?? [];
+    // If a data file is missing or has a typo, log it (browser console) and skip that part of the page
+    private async Task<T?> LoadAsync<T>(string path)
+    {
+        try
+        {
+            return await Http.GetFromJsonAsync<T>(path);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Could not load {path}: {ex.Message}");
+            return default;
+        }
     }
 }
