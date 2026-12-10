@@ -16,6 +16,15 @@ var a = html.IndexOf(start, StringComparison.Ordinal);
 var b = html.IndexOf(end, StringComparison.Ordinal);
 if (a < 0 || b < a) throw new InvalidOperationException("index.html does not look as expected; nothing changed.");
 
+// "Today" for the build is the band's home time zone (Eastern), not the build server's clock (UTC).
+// Set PRERENDER_TODAY=2026-12-12 to test how the page would look on another day.
+Clock.Today = () =>
+{
+    if (DateOnly.TryParse(Environment.GetEnvironmentVariable("PRERENDER_TODAY"), out var forced)) return forced;
+    try { return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("America/New_York"))); }
+    catch (TimeZoneNotFoundException) { return DateOnly.FromDateTime(DateTime.UtcNow.AddHours(-5)); }
+};
+
 var services = new ServiceCollection().AddLogging();
 services.AddSingleton(new HttpClient(new LocalFiles(root)) { BaseAddress = new Uri("http://localhost/") });
 
@@ -38,7 +47,7 @@ html = html[..a] + start + "\n" + body + "\n    </div>\n\n    " + html[b..];
 var shows = JsonSerializer.Deserialize<List<Show>>(
     File.ReadAllText(Path.Combine(root, "data", "shows.json")),
     new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? [];
-var today = DateOnly.FromDateTime(DateTime.Today);
+var today = Clock.Today();
 var jsonLd = ShowSchema.ToJsonLd(shows.Where(s => s.Date >= today).OrderBy(s => s.Date));
 if (jsonLd is not null) html = html.Replace("</head>", "    " + jsonLd + "\n</head>");
 

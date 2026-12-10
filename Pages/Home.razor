@@ -192,7 +192,7 @@
         var suggestTask = LoadAsync<SuggestBlurb>("data/suggest.json");
         await Task.WhenAll(showsTask, photosTask, aboutTask, reviewsTask, faqsTask, merchTask, suggestTask);
 
-        var today = DateOnly.FromDateTime(DateTime.Today);
+        var today = Clock.Today();
 
         // Past shows drop off automatically
         shows = (showsTask.Result ?? []).Where(s => s.Date >= today).OrderBy(s => s.Date).ToList();
