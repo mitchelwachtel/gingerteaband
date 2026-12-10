@@ -35,7 +35,7 @@ public static class ShowSchema
         };
         if (!string.IsNullOrWhiteSpace(s.Address)) address["streetAddress"] = s.Address;
 
-        return new Dictionary<string, object>
+        var ev = new Dictionary<string, object>
         {
             ["@type"] = "Event",
             ["name"] = $"Ginger Tea at {s.Venue}",
@@ -50,5 +50,7 @@ public static class ShowSchema
             },
             ["performer"] = new Dictionary<string, object> { ["@type"] = "MusicGroup", ["name"] = "Ginger Tea" }
         };
+        if (s.HasUrl) ev["url"] = s.Url!;
+        return ev;
     }
 }

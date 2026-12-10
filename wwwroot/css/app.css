@@ -128,9 +128,18 @@ h2 {
     padding: 1rem 1.25rem;
     margin-bottom: 0.9rem;
     transition: transform 0.15s, border-color 0.15s;
+    position: relative;
 }
 
-.shows li:hover { transform: translateX(6px); border-color: var(--toxic); }
+/* only cards with a link react to the mouse */
+.shows li:has(.show-link):hover { transform: translateX(6px); border-color: var(--toxic); }
+
+/* the venue name is the link, stretched to cover the whole card */
+.show-link { color: inherit; text-decoration: none; }
+.show-link::after { content: ""; position: absolute; inset: 0; }
+.show-link:focus-visible { outline: none; }
+.show-link:focus-visible::after { outline: 3px solid #fff; outline-offset: 2px; }
+.show-link .ext { color: var(--toxic); }
 .shows time { min-width: 13rem; font-size: 1.35rem; color: var(--toxic); }
 .shows div { flex: 1; min-width: 12rem; display: flex; flex-direction: column; }
 .shows strong { font-weight: 600; font-size: 1.3rem; text-transform: uppercase; }
@@ -321,5 +330,5 @@ h3 { font-size: 1.6rem; margin: 2rem 0 0.75rem; color: var(--toxic); }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .shows li, .gallery img { transition: none; }
-    .shows li:hover { transform: none; }
+    .shows li:has(.show-link):hover { transform: none; }
 }

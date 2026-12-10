@@ -31,8 +31,17 @@
                 <li>
                     <time datetime="@show.Date.ToString("yyyy-MM-dd")">@show.Date.ToString("ddd, MMM d, yyyy")</time>
                     <div>
-                        <strong>@show.Venue</strong>
-                        <span>@show.City · @show.Time</span>
+                        <strong>
+                            @if (show.HasUrl)
+                            {
+                                <a class="show-link" href="@show.Url" target="_blank" rel="noopener">@show.Venue <span class="ext" aria-hidden="true">&#8599;</span></a>
+                            }
+                            else
+                            {
+                                @show.Venue
+                            }
+                        </strong>
+                        <span>@(string.IsNullOrWhiteSpace(show.Address) ? "" : show.Address + " · ")@show.City · @show.Time</span>
                     </div>
                 </li>
             }

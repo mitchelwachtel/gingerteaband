@@ -1,5 +1,5 @@
 [
-  { "date": "2026-12-11", "venue": "Kudzu Rooftop", "city": "Macon", "time": "7-10 PM", "ticketUrl": null, "address": "512 Poplar St" },
-  { "date": "2027-01-30", "venue": "The Den", "city": "Forsyth", "time": "7-10 PM", "ticketUrl": null, "address": "84 East Johnston Street" },
-  { "date": "2027-05-29", "venue": "My Bar", "city": "Perry", "time": "9 PM", "ticketUrl": null, "address": "2132 Macon Rd" }
+  { "date": "2026-12-11", "venue": "Kudzu Rooftop", "city": "Macon", "time": "7 PM", "url": "https://kudzuseafood.com/", "address": "512 Poplar St" },
+  { "date": "2027-01-30", "venue": "The Den", "city": "Forsyth", "time": "7 PM", "url": "https://cheersden.com/", "address": "84 East Johnston St" },
+  { "date": "2027-05-29", "venue": "My Bar", "city": "Perry", "time": "9 PM", "url": null, "address": "2132 Macon Rd" }
 ]
