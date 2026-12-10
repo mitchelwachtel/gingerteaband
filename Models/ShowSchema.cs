@@ -6,6 +6,9 @@ namespace GingerTea.Models;
 /// <summary>Builds schema.org Event data (JSON-LD) from the shows list.</summary>
 public static class ShowSchema
 {
+    private const string SiteUrl = "https://gingerteaband.com/";
+    private const string Image = "https://gingerteaband.com/images/og-image.jpg";
+
     public static string? ToJsonLd(IEnumerable<Show> shows)
     {
         var events = shows.Select(ToEvent).ToList();
@@ -39,6 +42,8 @@ public static class ShowSchema
         {
             ["@type"] = "Event",
             ["name"] = $"Ginger Tea at {s.Venue}",
+            ["description"] = $"Ginger Tea, a 90s cover band from Perry, GA, plays live at {s.Venue} in {s.City}, GA.",
+            ["image"] = Image,
             ["startDate"] = start,
             ["eventStatus"] = "https://schema.org/EventScheduled",
             ["eventAttendanceMode"] = "https://schema.org/OfflineEventAttendanceMode",
@@ -48,8 +53,30 @@ public static class ShowSchema
                 ["name"] = s.Venue,
                 ["address"] = address
             },
-            ["performer"] = new Dictionary<string, object> { ["@type"] = "MusicGroup", ["name"] = "Ginger Tea" }
+            ["performer"] = new Dictionary<string, object> { ["@type"] = "MusicGroup", ["name"] = "Ginger Tea", ["url"] = SiteUrl },
+            ["organizer"] = new Dictionary<string, object> { ["@type"] = "Organization", ["name"] = "Ginger Tea", ["url"] = SiteUrl }
         };
+
+        // Only added when you fill them in; they are never guessed.
+        if (!string.IsNullOrWhiteSpace(s.EndTime)
+            && DateTime.TryParse(s.EndTime, CultureInfo.InvariantCulture, DateTimeStyles.None, out var endTime)
+            && DateTime.TryParse(s.Time, CultureInfo.InvariantCulture, DateTimeStyles.None, out var startTime))
+        {
+            var endDay = endTime.TimeOfDay <= startTime.TimeOfDay ? s.Date.AddDays(1) : s.Date; // past midnight
+            ev["endDate"] = endDay.ToString("yyyy-MM-dd") + "T" + endTime.ToString("HH:mm");
+        }
+
+        if (s.Price is { } price)
+        {
+            ev["offers"] = new Dictionary<string, object>
+            {
+                ["@type"] = "Offer",
+                ["price"] = price.ToString(CultureInfo.InvariantCulture),
+                ["priceCurrency"] = "USD",
+                ["availability"] = "https://schema.org/InStock",
+                ["url"] = s.HasUrl ? s.Url! : SiteUrl
+            };
+        }
         if (s.HasUrl) ev["url"] = s.Url!;
         return ev;
     }
