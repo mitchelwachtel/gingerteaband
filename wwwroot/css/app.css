@@ -237,30 +237,57 @@ h3 { font-size: 1.6rem; margin: 2rem 0 0.75rem; color: var(--toxic); }
 
 .about .button { overflow-wrap: anywhere; }
 
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    gap: 1.25rem;
-}
+/* Photo carousel: 1 photo on phones, 2 on tablets, 3 on computers (carousel.js does the sliding) */
+.carousel { position: relative; }
+.carousel-viewport { overflow: hidden; touch-action: pan-y; margin: 0 -0.6rem; } /* cancels the slide padding so photos line up with the rest of the page */
+.carousel-track { --per: 1; display: flex; transition: transform 0.6s ease-in-out; }
+@media (min-width: 701px) { .carousel-track { --per: 2; } }
+@media (min-width: 1000px) { .carousel-track { --per: 3; } }
 
-.gallery figure { margin: 0; background: #000; border: 3px solid #2c3123; }
-.gallery figure:hover { border-color: var(--toxic); }
+/* each slide is exactly 1/--per of the width; the padding makes the gap between photos */
+.carousel figure { flex: 0 0 calc(100% / var(--per)); box-sizing: border-box; margin: 0; padding: 0 0.6rem; }
+.carousel figure > img, .carousel figure > figcaption { border-left: 3px solid #2c3123; border-right: 3px solid #2c3123; background: #000; }
+.carousel figure > img { border-top: 3px solid #2c3123; }
+.carousel figure > figcaption { border-bottom: 3px solid #2c3123; }
+.carousel figure:hover > img, .carousel figure:hover > figcaption { border-color: var(--toxic); }
 
-.gallery img {
+.carousel img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     display: block;
+    box-sizing: border-box;
     transition: filter 0.2s;
 }
 
 /* black and white everywhere; color on hover only on devices with a mouse */
-.gallery img { filter: grayscale(1) contrast(1.2); }
+.carousel img { filter: grayscale(1) contrast(1.2); }
 
 @media (hover: hover) {
-    .gallery figure:hover img { filter: none; }
+    .carousel figure:hover img { filter: none; }
 }
-.gallery figcaption { padding: 0.4rem 0.75rem; text-transform: uppercase; }
+.carousel figcaption { padding: 0.4rem 0.75rem; text-transform: uppercase; }
+
+.carousel-btn {
+    display: none;
+    position: absolute;
+    top: calc(50% - 1.5rem);
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.75);
+    color: var(--toxic);
+    border: 2px solid var(--green);
+    font: bold 2.2rem/1 Arial, sans-serif;
+    padding-bottom: 0.25rem;
+    cursor: pointer;
+}
+.carousel-btn:hover, .carousel-btn:focus-visible { background: var(--green); color: #000; }
+.carousel-btn.prev { left: 0.4rem; }
+.carousel-btn.next { right: 0.4rem; }
+.carousel.ready .carousel-btn { display: flex; }
 
 .site-footer { text-align: center; padding: 2rem 1rem; background: #000; border-top: 4px solid var(--green); }
 .social { display: flex; justify-content: center; gap: 1.25rem; margin-bottom: 1.25rem; }
@@ -329,6 +356,6 @@ h3 { font-size: 1.6rem; margin: 2rem 0 0.75rem; color: var(--toxic); }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .shows li, .gallery img { transition: none; }
+    .shows li, .carousel img, .carousel-track { transition: none; }
     .shows li:has(.show-link):hover { transform: none; }
 }

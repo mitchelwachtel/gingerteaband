@@ -160,14 +160,20 @@
     }
     else
     {
-        <div class="gallery">
-            @foreach (var photo in photos)
-            {
-                <figure>
-                    <img src="images/@photo.File" alt="@photo.Caption" loading="lazy" />
-                    <figcaption>@photo.Caption</figcaption>
-                </figure>
-            }
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Photos">
+            <div class="carousel-viewport">
+                <div class="carousel-track">
+                    @foreach (var photo in photos)
+                    {
+                        <figure>
+                            <img src="images/@photo.File" alt="@photo.Caption" draggable="false" />
+                            <figcaption>@photo.Caption</figcaption>
+                        </figure>
+                    }
+                </div>
+            </div>
+            <button type="button" class="carousel-btn prev" aria-label="Previous photo">&#8249;</button>
+            <button type="button" class="carousel-btn next" aria-label="Next photo">&#8250;</button>
         </div>
     }
 </section>
