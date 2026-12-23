@@ -183,19 +183,21 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var showsTask = LoadAsync<List<Show>>("data/shows.json");
+        var showsTask = LoadAsync<List<ShowEntry>>("data/shows.json");
+        var venuesTask = LoadAsync<List<Venue>>("data/venues.json");
         var photosTask = LoadAsync<List<Photo>>("data/photos.json");
         var aboutTask = LoadAsync<List<string>>("data/about.json");
         var reviewsTask = LoadAsync<List<Review>>("data/reviews.json");
         var faqsTask = LoadAsync<List<Faq>>("data/faqs.json");
         var merchTask = LoadAsync<MerchBlurb>("data/merch.json");
         var suggestTask = LoadAsync<SuggestBlurb>("data/suggest.json");
-        await Task.WhenAll(showsTask, photosTask, aboutTask, reviewsTask, faqsTask, merchTask, suggestTask);
+        await Task.WhenAll(showsTask, venuesTask, photosTask, aboutTask, reviewsTask, faqsTask, merchTask, suggestTask);
 
         var today = Clock.Today();
 
         // Past shows drop off automatically
-        shows = (showsTask.Result ?? []).Where(s => s.Date >= today).OrderBy(s => s.Date).ToList();
+        shows = ShowCatalog.Resolve(showsTask.Result ?? [], venuesTask.Result ?? [], Console.Error.WriteLine)
+                    .Where(s => s.Date >= today).OrderBy(s => s.Date).ToList();
         photos = photosTask.Result ?? [];
         about = aboutTask.Result;
         reviews = reviewsTask.Result;

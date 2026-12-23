@@ -44,9 +44,15 @@ if (!body.Contains("Upcoming Shows") || !body.Contains("Book Us"))
 html = html[..a] + start + "\n" + body + "\n    </div>\n\n    " + html[b..];
 
 // Upcoming shows as structured data, for Google
-var shows = JsonSerializer.Deserialize<List<Show>>(
-    File.ReadAllText(Path.Combine(root, "data", "shows.json")),
-    new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? [];
+var jsonOptions = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+List<T> ReadList<T>(string file)
+{
+    try { return JsonSerializer.Deserialize<List<T>>(File.ReadAllText(Path.Combine(root, "data", file)), jsonOptions) ?? []; }
+    catch (Exception ex) { Console.Error.WriteLine($"Could not read {file}: {ex.Message}"); return []; }
+}
+var showEntries = ReadList<ShowEntry>("shows.json");
+var venues = ReadList<Venue>("venues.json");
+var shows = ShowCatalog.Resolve(showEntries, venues, Console.Error.WriteLine);
 var today = Clock.Today();
 var jsonLd = ShowSchema.ToJsonLd(shows.Where(s => s.Date >= today).OrderBy(s => s.Date));
 if (jsonLd is not null) html = html.Replace("</head>", "    " + jsonLd + "\n</head>");
